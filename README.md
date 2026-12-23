@@ -21,6 +21,8 @@
 
 ![Realtime Drawing — общий холст и участники комнаты](docs/screenshot.png)
 
+**🌐 Онлайн-демо (автономный режим):** https://martyshauskasmatvey-prog.github.io/realtime-drawing/
+
 ## Стек
 
 - **Server:** Node.js 20+, `ws`, встроенный `http` (статика + WS на одном порту).

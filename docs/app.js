@@ -124,7 +124,7 @@ const OFFLINE_DEMO = location.hostname.endsWith('.github.io')
 function connect() {
   if (OFFLINE_DEMO) {
     statusEl.textContent = 'Автономный демо-режим (локальный холст)'
-    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним', color: colorInput.value })
     renderUsers()
     return
   }
@@ -265,7 +265,7 @@ document.getElementById('clear').addEventListener('click', () => {
 for (const el of [roomInput, nameInput]) {
   el.addEventListener('change', () => {
     if (OFFLINE_DEMO) {
-      users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+      users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним', color: colorInput.value })
       renderUsers()
       return
     }
@@ -275,7 +275,7 @@ for (const el of [roomInput, nameInput]) {
 }
 colorInput.addEventListener('change', () => {
   if (OFFLINE_DEMO) {
-    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним', color: colorInput.value })
     renderUsers()
   }
 })
