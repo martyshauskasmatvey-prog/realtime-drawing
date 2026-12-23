@@ -24,6 +24,8 @@
 
 ## Запуск
 
+**Windows (one command):** `start-dev.cmd`
+
 ```bash
 npm install
 npm start
