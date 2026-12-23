@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Совместное рисование</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="panel">
+    <h1>🎨 Общий холст</h1>
+    <label>Комната
+      <input id="room" type="text" maxlength="40" placeholder="default" />
+    </label>
+    <label>Имя
+      <input id="name" type="text" maxlength="24" placeholder="Аноним" />
+    </label>
+    <label>Цвет
+      <input id="color" type="color" value="#38bdf8" />
+    </label>
+    <label>Толщина: <span id="widthValue">4</span>
+      <input id="width" type="range" min="1" max="40" value="4" />
+    </label>
+    <div class="buttons">
+      <button id="undo" type="button">↩ Отменить мой мазок</button>
+      <button id="clear" type="button">🗑 Очистить комнату</button>
+    </div>
+    <div class="status" id="status">Подключение…</div>
+    <h2>Участники</h2>
+    <ul id="users"></ul>
+  </aside>
+  <main class="stage">
+    <canvas id="canvas" width="1600" height="1000"></canvas>
+    <div id="cursors"></div>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

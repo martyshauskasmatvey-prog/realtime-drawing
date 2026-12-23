@@ -119,7 +119,15 @@ function removeStaleCursors() {
   }
 }
 
+const OFFLINE_DEMO = location.hostname.endsWith('.github.io')
+
 function connect() {
+  if (OFFLINE_DEMO) {
+    statusEl.textContent = 'Автономный демо-режим (локальный холст)'
+    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+    renderUsers()
+    return
+  }
   const room = roomInput.value.trim() || 'default'
   const name = nameInput.value.trim() || 'Аноним'
   const color = colorInput.value
@@ -256,10 +264,21 @@ document.getElementById('clear').addEventListener('click', () => {
 
 for (const el of [roomInput, nameInput]) {
   el.addEventListener('change', () => {
+    if (OFFLINE_DEMO) {
+      users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+      renderUsers()
+      return
+    }
     if (ws) ws.close()
     else connect()
   })
 }
+colorInput.addEventListener('change', () => {
+  if (OFFLINE_DEMO) {
+    users.set(clientId, { clientId, name: nameInput.value.trim() || 'Аноним (вы)', color: colorInput.value })
+    renderUsers()
+  }
+})
 widthInput.addEventListener('input', () => { widthValue.textContent = widthInput.value })
 
 connect()

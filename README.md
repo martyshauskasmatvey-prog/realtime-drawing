@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/martyshauskasmatvey-prog/realtime-drawing/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)
+
 ![WebSocket](https://img.shields.io/badge/WebSocket-ws-4f46e5)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
@@ -15,6 +16,10 @@
 - Курсоры участников с именами и цветами.
 - Инструменты: цвет, толщина, ластик-эффект через цвет фона, отмена своего мазка, очистка комнаты.
 - Лимиты на размер сообщений и историю (защита от переполнения).
+
+## Скриншот
+
+![Realtime Drawing — общий холст и участники комнаты](docs/screenshot.png)
 
 ## Стек
 
